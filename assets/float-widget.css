@@ -1,0 +1,160 @@
+.vx-spl-launcher {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    min-height: 58px;
+    padding: 0;
+    margin: 0;
+    line-height: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #2D1B4E;
+    border: none;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    box-shadow: 0 4px 16px rgba(45, 27, 78, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    z-index: 99998;
+    opacity: 0;
+    transform: translateY(20px) scale(0.8);
+    transition: opacity 0.4s ease, transform 0.3s ease, background 0.15s ease;
+    pointer-events: none;
+}
+
+.vx-spl-launcher svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+.vx-spl-launcher.vx-spl-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.vx-spl-launcher:hover {
+    transform: translateY(0) scale(1.08);
+}
+
+.vx-spl-panel {
+    position: fixed;
+    bottom: 96px;
+    right: 24px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 560px;
+    max-height: calc(100vh - 140px);
+    background: #FAF9F6;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(45, 27, 78, 0.25);
+    z-index: 99997;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    direction: rtl;
+}
+
+.vx-spl-panel.vx-spl-open {
+    display: flex;
+}
+
+.vx-spl-panel-header {
+    background: #2D1B4E;
+    color: #fff;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: move;
+    user-select: none;
+    flex-shrink: 0;
+}
+
+.vx-spl-drag-dots {
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    line-height: 1;
+}
+
+.vx-spl-panel-title {
+    flex: 1;
+    font-size: 13.5px;
+    font-weight: 600;
+}
+
+.vx-spl-panel-close {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 2px 6px;
+    opacity: 0.8;
+}
+
+.vx-spl-panel-close:hover {
+    opacity: 1;
+}
+
+.vx-spl-panel-body {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+}
+
+/* وقتی ویجت چت داخل پنل شناور embed شده، خودش تمام فضا رو پر کنه */
+.vx-spl-panel-body .vx-spl-widget-embedded {
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.vx-spl-panel-body .vx-spl-widget-embedded .vx-spl-messages {
+    flex: 1;
+}
+
+@media (max-width: 480px) {
+    .vx-spl-panel {
+        right: 16px;
+        left: 16px;
+        width: auto;
+        bottom: 88px;
+    }
+}
+
+.vx-spl-guest-prompt {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 32px 24px;
+    text-align: center;
+}
+
+.vx-spl-guest-text {
+    color: #2B2620;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.vx-spl-guest-btn {
+    text-decoration: none;
+    display: inline-block;
+}
